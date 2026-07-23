@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Compass, Sparkles, MapPin, ArrowRight } from 'lucide-react';
 import { SHOWROOM_CONTACT } from '../data/furnitureData';
+import heroImgUrl from '../assets/images/furniture_hero_banner_1784650439285.jpg';
 
 interface HeroProps {
   onExploreClick: () => void;
@@ -8,22 +9,27 @@ interface HeroProps {
 }
 
 export default function Hero({ onExploreClick, onContactClick }: HeroProps) {
-  // Use the generated image path
-  const heroImgUrl = '/src/assets/images/furniture_hero_banner_1784650439285.jpg';
+  const fallbackHeroImg = 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1600';
 
   return (
-    <section id="home" className="relative min-h-screen bg-stone-100 flex items-center pt-20 overflow-hidden">
+    <section id="home" className="relative min-h-screen bg-stone-900 flex items-center pt-20 overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img
           src={heroImgUrl}
-          alt="Premium Furniture Showroom living room scene with tan leather sofa"
+          onError={(e) => {
+            const target = e.target as HTMLImageElement;
+            if (target.src !== fallbackHeroImg) {
+              target.src = fallbackHeroImg;
+            }
+          }}
+          alt="Sai Samarth Furniture living room scene with solid wood furniture"
           className="w-full h-full object-cover object-center"
           referrerPolicy="no-referrer"
           id="hero-bg-image"
         />
-        {/* Soft, professional gradient overlay (no purple-to-blue slop) */}
-        <div className="absolute inset-0 bg-gradient-to-r from-stone-950/85 via-stone-950/60 to-transparent" />
+        {/* Soft, professional gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-950/70 to-stone-950/40" />
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">

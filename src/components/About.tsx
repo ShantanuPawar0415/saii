@@ -1,8 +1,9 @@
 import { motion } from 'motion/react';
 import { Hammer, Trees, ShieldCheck, Award } from 'lucide-react';
+import showroomImgUrl from '../assets/images/furniture_showroom_about_1784650458280.jpg';
 
 export default function About() {
-  const showroomImgUrl = '/src/assets/images/furniture_showroom_about_1784650458280.jpg';
+  const fallbackShowroomImg = 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=1000';
 
   const pillars = [
     {
@@ -68,6 +69,12 @@ export default function About() {
             <div className="relative bg-white p-3 rounded-2xl shadow-xl shadow-stone-900/5 z-10 border border-stone-100">
               <img
                 src={showroomImgUrl}
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  if (target.src !== fallbackShowroomImg) {
+                    target.src = fallbackShowroomImg;
+                  }
+                }}
                 alt="Inside the Sai Samarth Furniture showroom in Kolhar Budruk"
                 className="w-full aspect-4/3 object-cover rounded-xl"
                 referrerPolicy="no-referrer"
