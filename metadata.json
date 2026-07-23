@@ -1,0 +1,6 @@
+{
+  "name": "Sai Samarth Furniture - Premium Local Furniture",
+  "description": "A beautifully designed, premium website for a local furniture business. Showcasing handcrafted sofas, beds, wardrobes, dining tables, and office furniture with custom options, local showroom map integration, and seamless contact options.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
