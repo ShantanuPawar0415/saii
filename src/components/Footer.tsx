@@ -1,6 +1,7 @@
 import { useState, FormEvent } from 'react';
 import { Sofa, Mail, Phone, MapPin, ExternalLink, ArrowRight, Check } from 'lucide-react';
 import { SHOWROOM_CONTACT } from '../data/furnitureData';
+import { VisitorFooterBadge } from './VisitorCounter';
 
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
@@ -146,9 +147,12 @@ export default function Footer({ onNavigate }: FooterProps) {
 
         {/* Bottom copyright block */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-sans text-[10px] text-stone-500">
-            &copy; {new Date().getFullYear()} Sai Samarth Furniture. All rights reserved.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-3">
+            <p className="font-sans text-[10px] text-stone-500">
+              &copy; {new Date().getFullYear()} Sai Samarth Furniture. All rights reserved.
+            </p>
+            <VisitorFooterBadge />
+          </div>
 
           <div className="flex items-center gap-4 text-[10px] font-sans text-stone-500">
             <a href="#" className="hover:text-amber-500 transition-colors">Privacy Policy</a>

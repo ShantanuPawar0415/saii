@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Sofa, ShoppingBag, Menu, X, Phone, MessageCircle } from 'lucide-react';
 import { SHOWROOM_CONTACT } from '../data/furnitureData';
+import VisitorCounterButton from './VisitorCounter';
 
 interface NavbarProps {
   onNavigate: (sectionId: string) => void;
@@ -88,7 +89,9 @@ export default function Navbar({ onNavigate, activeSection, cartCount, onOpenCar
           </nav>
 
           {/* Contact & Actions */}
-          <div className="hidden sm:flex items-center gap-4">
+          <div className="hidden sm:flex items-center gap-3">
+            <VisitorCounterButton />
+
             <a
               href={`tel:${SHOWROOM_CONTACT.phone.replace(/[^0-9]/g, '')}`}
               className="flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-stone-950 transition-colors bg-stone-200/50 hover:bg-stone-200 px-3 py-1.5 rounded-full"
@@ -114,7 +117,8 @@ export default function Navbar({ onNavigate, activeSection, cartCount, onOpenCar
           </div>
 
           {/* Mobile Menu & Cart Trigger */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex sm:hidden items-center gap-1.5">
+            <VisitorCounterButton />
             <button
               onClick={onOpenCart}
               className="relative p-2 text-stone-700 hover:text-stone-950 hover:bg-stone-100 rounded-full transition-colors cursor-pointer focus:outline-none"
